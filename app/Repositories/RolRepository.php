@@ -17,6 +17,10 @@ class RolRepository implements RolRepositoryInterface
     {
         return Rol::find($id);
     }
+        public function findByNombre(string $nombre): ?Rol
+    {
+        return Rol::where('nombre_rol', $nombre)->first();
+    }
 
     public function save(array $data, ?int $id = null): Rol
     {
