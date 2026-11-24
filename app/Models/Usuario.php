@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class Usuario extends Model
+{
+    protected $table = 't_usuarios';
+    protected $primaryKey = 'id_usuario';
+    public $timestamps = false;
+
+    protected $fillable = [
+        'id_rol',
+        'numero_documento',
+        'nombre_usuario',
+        'correo_electronico',
+        'numero_celular',
+        'contrasena_almacenada',
+        'estado_cuenta',
+    ];
+
+    protected $hidden = [
+        'contrasena_almacenada',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'contrasena_almacenada' => 'hashed',
+            'fecha_creacion' => 'datetime',
+        ];
+    }
+
+    public function rol(): BelongsTo
+    {
+        return $this->belongsTo(Rol::class, 'id_rol', 'id_rol');
+    }
+}
