@@ -18,3 +18,7 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'cerrarSesion'])->name('logout');
     Route::get('/roles', [RolController::class, 'index'])->name('roles.index');
 });
+
+    Route::get('/roles', [RolController::class, 'index'])
+        ->middleware('rol:Administrador')
+        ->name('roles.index');
