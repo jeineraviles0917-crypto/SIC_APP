@@ -1,11 +1,10 @@
 <?php
 
 namespace App\Models;
-
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-class Usuario extends Model
+class Usuario extends Authenticatable
 {
     protected $table = 't_usuarios';
     protected $primaryKey = 'id_usuario';
@@ -36,5 +35,14 @@ class Usuario extends Model
     public function rol(): BelongsTo
     {
         return $this->belongsTo(Rol::class, 'id_rol', 'id_rol');
+    }
+        public function getAuthPassword(): string
+    {
+        return $this->contrasena_almacenada;
+    }
+
+    public function getRememberTokenName(): string
+    {
+        return '';
     }
 }
