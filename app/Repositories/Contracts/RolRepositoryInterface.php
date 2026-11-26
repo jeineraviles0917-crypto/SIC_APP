@@ -11,9 +11,11 @@ interface RolRepositoryInterface
 
     public function findById(int $id): ?Rol;
 
-        public function findByNombre(string $nombre): ?Rol;
+    public function findByNombre(string $nombre): ?Rol;
 
     public function save(array $data, ?int $id = null): Rol;
 
     public function delete(int $id): bool;
+
+    public function contarUsuariosActivos(int $idRol): int;
 }
