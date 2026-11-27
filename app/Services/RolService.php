@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Collection;
 
 class RolService
 {
+    private const ROL_ADMINISTRADOR = 'Administrador';
+
     public function __construct(
         private RolRepositoryInterface $roles
     ) {
@@ -17,6 +19,11 @@ class RolService
     public function listarRoles(): Collection
     {
         return $this->roles->findAll();
+    }
+
+    public function consultarRol(int $id): Rol
+    {
+        return $this->obtenerRol($id);
     }
 
     public function crearRol(array $data): Rol
@@ -35,6 +42,11 @@ class RolService
         $rol = $this->obtenerRol($id);
 
         if (isset($data['nombre_rol'])) {
+            if ($rol->nombre_rol === self::ROL_ADMINISTRADOR
+                && $data['nombre_rol'] !== self::ROL_ADMINISTRADOR) {
+                throw new DomainException('El nombre del rol Administrador no se puede cambiar.');
+            }
+
             $otro = $this->roles->findByNombre($data['nombre_rol']);
 
             if ($otro && (int) $otro->id_rol !== (int) $rol->id_rol) {
@@ -49,13 +61,21 @@ class RolService
     {
         $rol = $this->obtenerRol($id);
 
-        if ($rol->nombre_rol === 'Administrador' && $rol->estado_rol === 'Activo') {
-            throw new DomainException('El rol Administrador no se puede inactivar.');
+        if ($rol->estado_rol === 'Activo') {
+            if ($rol->nombre_rol === self::ROL_ADMINISTRADOR) {
+                throw new DomainException('El rol Administrador no se puede inactivar.');
+            }
+
+            if ($this->roles->contarUsuariosActivos($id) > 0) {
+                throw new DomainException(
+                    'No se puede inactivar el rol porque tiene usuarios activos asignados.'
+                );
+            }
+
+            return $this->roles->save(['estado_rol' => 'Inactivo'], $id);
         }
 
-        $nuevoEstado = $rol->estado_rol === 'Activo' ? 'Inactivo' : 'Activo';
-
-        return $this->roles->save(['estado_rol' => $nuevoEstado], $id);
+        return $this->roles->save(['estado_rol' => 'Activo'], $id);
     }
 
     private function obtenerRol(int $id): Rol

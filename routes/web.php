@@ -21,6 +21,14 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'rol:Administrador'])->group(function () {
     Route::get('/roles', [RolController::class, 'index'])->name('roles.index');
+    Route::get('/roles/crear', [RolController::class, 'crear'])->name('roles.crear');
+    Route::post('/roles', [RolController::class, 'guardar'])->name('roles.guardar');
+    Route::get('/roles/{id}/editar', [RolController::class, 'editar'])
+        ->whereNumber('id')->name('roles.editar');
+    Route::put('/roles/{id}', [RolController::class, 'actualizar'])
+        ->whereNumber('id')->name('roles.actualizar');
+    Route::patch('/roles/{id}/estado', [RolController::class, 'cambiarEstado'])
+        ->whereNumber('id')->name('roles.estado');
 
     Route::get('/usuarios', [UsuarioController::class, 'index'])->name('usuarios.index');
     Route::patch('/usuarios/{id}/desbloquear', [UsuarioController::class, 'desbloquear'])
