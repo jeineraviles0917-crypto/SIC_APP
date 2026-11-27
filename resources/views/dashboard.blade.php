@@ -16,6 +16,7 @@
     @if (auth()->user()->rol?->nombre_rol === 'Administrador')
         <p><a href="{{ route('roles.index') }}">Ver roles</a></p>
         <p><a href="{{ route('usuarios.index') }}">Gestionar usuarios</a></p>
+        <p><a href="{{ route('cargos.index') }}">Gestionar cargos</a></p>
     @endif
 
     <form method="POST" action="{{ route('logout') }}">
