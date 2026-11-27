@@ -1,0 +1,12 @@
+CREATE TABLE `t_anexos_solicitud` (
+  `id_documento_solicitud` int(11) NOT NULL AUTO_INCREMENT,
+  `id_solicitud` int(11) DEFAULT NULL,
+  `tipo_documento` varchar(30) DEFAULT NULL,
+  `nombre_archivo` varchar(255) DEFAULT NULL,
+  `ruta_archivo` varchar(500) DEFAULT NULL,
+  `fecha_carga` datetime DEFAULT current_timestamp(),
+  `estado_documento` varchar(30) DEFAULT NULL,
+  PRIMARY KEY (`id_documento_solicitud`),
+  KEY `fk_anexos_solicitud` (`id_solicitud`),
+  CONSTRAINT `fk_anexos_solicitud` FOREIGN KEY (`id_solicitud`) REFERENCES `t_solicitudes` (`id_solicitud`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
