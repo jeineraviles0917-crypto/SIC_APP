@@ -10,12 +10,17 @@
     </style>
 </head>
 <body>
-    <h1>Bienvenido, {{ auth()->user()->nombre_usuario }}</h1>
-    <p>Rol: <strong>{{ auth()->user()->rol?->nombre_rol }}</strong></p>
+    @php $rolActual = auth()->user()->rol?->nombre_rol; @endphp
 
-    @if (auth()->user()->rol?->nombre_rol === 'Administrador')
+    <h1>Bienvenido, {{ auth()->user()->nombre_usuario }}</h1>
+    <p>Rol: <strong>{{ $rolActual }}</strong></p>
+
+    @if ($rolActual === 'Administrador')
         <p><a href="{{ route('roles.index') }}">Ver roles</a></p>
         <p><a href="{{ route('usuarios.index') }}">Gestionar usuarios</a></p>
+    @endif
+
+    @if (in_array($rolActual, ['Administrador', 'Talento Humano'], true))
         <p><a href="{{ route('cargos.index') }}">Gestionar cargos</a></p>
     @endif
 
