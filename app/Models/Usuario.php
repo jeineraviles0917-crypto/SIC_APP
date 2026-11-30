@@ -3,7 +3,7 @@
 namespace App\Models;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use Illuminate\Database\Eloquent\Relations\HasOne;
 class Usuario extends Authenticatable
 {
     protected $table = 't_usuarios';
@@ -44,5 +44,9 @@ class Usuario extends Authenticatable
     public function getRememberTokenName(): string
     {
         return '';
+    }
+        public function empleado(): HasOne
+    {
+        return $this->hasOne(Empleado::class, 'id_usuario', 'id_usuario');
     }
 }

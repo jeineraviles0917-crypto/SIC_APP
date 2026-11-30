@@ -5,7 +5,7 @@ namespace App\Repositories;
 use App\Models\Cargo;
 use App\Repositories\Contracts\CargoRepositoryInterface;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Support\Facades\DB;
+use App\Models\Empleado;
 
 class CargoRepository implements CargoRepositoryInterface
 {
@@ -41,10 +41,9 @@ class CargoRepository implements CargoRepositoryInterface
         return Cargo::destroy($id) > 0;
     }
 
-    public function contarEmpleadosActivos(int $idCargo): int
+        public function contarEmpleadosActivos(int $idCargo): int
     {
-        return DB::table('t_empleado')
-            ->where('id_cargo', $idCargo)
+        return Empleado::where('id_cargo', $idCargo)
             ->where('estado_laboral', 'Activo')
             ->count();
     }
