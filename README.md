@@ -1,59 +1,142 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIC – Sistema de Información y Comunicación (Arista Colombia)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplicación web en Laravel para la gestión del personal: autenticación y seguridad,
+administración del sistema, solicitudes del colaborador, vinculación y retiro.
+Proyecto SENA.
 
-## About Laravel
+## Estado actual
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Módulo | Estado |
+|---|---|
+| Inicio y cierre de sesión, bloqueo a los 3 intentos fallidos | Hecho (sin código 2FA) |
+| Control de acceso por rol (middleware `rol`) | Hecho |
+| Gestión de roles, usuarios y cargos | Hecho |
+| Tipos de solicitud, parámetros | Pendiente |
+| Perfil, solicitudes, aprobaciones, personal, novedades, notificaciones | Pendiente |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Requisitos
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2 o superior con la extensión `pdo_mysql` (probado con PHP 8.5)
+- Composer
+- MySQL 8 (o MariaDB 10.4 o superior)
+- Un cliente SQL, por ejemplo DBeaver
+- Git
 
-## Learning Laravel
+## Puesta en marcha
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Clonar el repositorio y entrar a la carpeta:
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+   ```bash
+   git clone https://github.com/jeineraviles0917-crypto/SIC_APP.git
+   cd SIC_APP
+   ```
 
-## Laravel Sponsors
+2. Instalar dependencias y crear el archivo de entorno:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+   ```bash
+   composer install
+   copy .env.example .env
+   php artisan key:generate
+   ```
 
-### Premium Partners
+3. Crear la base de datos y un usuario propio para la aplicación (como `root`):
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+   ```sql
+   CREATE DATABASE bd_sic CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   CREATE USER 'sic_app'@'localhost' IDENTIFIED BY 'una_clave_segura';
+   GRANT ALL PRIVILEGES ON bd_sic.* TO 'sic_app'@'localhost';
+   ```
 
-## Contributing
+4. Escribir esa clave en `DB_PASSWORD` del archivo `.env` (nunca se sube a Git).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. Cargar la base de datos con un usuario administrador (`root`), **no** con `sic_app`,
+   porque el dump crea procedimientos con `DEFINER=root@localhost`.
+   Ejecutar **en este orden** sobre `bd_sic` (en DBeaver: elegir `bd_sic` en la barra
+   superior y pulsar `Alt + X`):
 
-## Code of Conduct
+   1. `database/sql/000_bd_sic_base.sql`: **borra y recrea** las tablas (16 tablas, 42 procedimientos)
+   2. `database/sql/001_rol_colaborador.sql`: el rol "Empleado" pasa a "Colaborador"
+   3. `database/sql/002_t_notificaciones.sql`: crea la tabla de notificaciones (17 tablas en total)
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Asignar la contraseña de desarrollo a los usuarios de prueba:
 
-## Security Vulnerabilities
+   ```bash
+   php artisan db:seed
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. Iniciar el servidor y abrir <http://127.0.0.1:8000>:
 
-## License
+   ```bash
+   php artisan serve
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   Si `artisan serve` falla en Windows, usar `php -S 127.0.0.1:9000 -t public`.
+
+## Usuarios de prueba
+
+La contraseña de **todos** es `Sic2026*`. Es solo para desarrollo: el seeder
+no se ejecuta en producción.
+
+| Usuario | Rol | Estado |
+|---|---|---|
+| `cramirez` | Administrador | Activo |
+| `mgomez` | Talento Humano | Activo |
+| `jperez`, `lmartinez` | Jefe Inmediato | Activo |
+| `sdiaz`, `vtorres` | Colaborador | Activo |
+| `aruiz` | Colaborador | Inactivo |
+| `dcastro` | Colaborador | Bloqueado |
+
+## Permisos por rol
+
+| Sección | Administrador | Talento Humano | Jefe Inmediato | Colaborador |
+|---|---|---|---|---|
+| Inicio | Sí | Sí | Sí | Sí |
+| Roles y usuarios | Sí | No | No | No |
+| Cargos | Sí | Sí | No | No |
+
+Los permisos se declaran en `routes/*.php` con `->middleware('rol:Nombre,Otro')`.
+El nombre debe coincidir exactamente con `t_roles.nombre_rol`.
+
+## Arquitectura
+
+```
+Ruta → Controller → Service → Repository (interfaz) → Model → Base de datos
+```
+
+- **Controller**: recibe la petición y devuelve una vista. Sin reglas de negocio.
+- **Service**: reglas de negocio; lanza `DomainException` con mensajes para el usuario.
+- **Repository**: único que consulta la base. Cada uno tiene su interfaz en `Repositories/Contracts`.
+- **Model**: una clase por tabla (`t_*`), sin `created_at` ni `updated_at`.
+
+Cada módulo tiene su propio archivo de rutas y su propio provider, para evitar
+conflictos al unir ramas:
+
+| Módulo | Rutas | Provider |
+|---|---|---|
+| Acceso (login, roles, usuarios) | `routes/auth.php` | `AccesoServiceProvider` |
+| Administración | `routes/admin.php` | `AdministracionServiceProvider` |
+| Personal | `routes/personal.php` | `PersonalServiceProvider` |
+| Solicitudes | `routes/solicitudes.php` | `SolicitudesServiceProvider` |
+| Perfil y novedades | `routes/perfil.php`, `routes/novedades.php` | (según el módulo) |
+
+### Agregar una entidad nueva
+
+1. Modelo en `app/Models`.
+2. Interfaz y repositorio en `app/Repositories`.
+3. Servicio en `app/Services`.
+4. Binding en el provider de su módulo.
+5. Controlador, rutas en `routes/<modulo>.php` y vistas en `resources/views`.
+
+## Reglas del equipo
+
+- Una rama por tarea (`feature/...`) y *pull request* a `main`. Nunca trabajar sobre `main`.
+- Los cambios de base de datos van en un script numerado en `database/sql/` (`003_...`).
+- No subir `.env` ni contraseñas. Antes de cada `git add`, revisar `git status`.
+- No usar `git push --force`, `git reset` ni `git commit --amend` sobre commits ya subidos.
+- Un commit por cambio, con un mensaje que diga qué cambió.
+
+## Si algo falla
+
+- Error 500: leer `storage/logs/laravel.log` y ejecutar `php artisan optimize:clear`.
+- `Target [...] is not instantiable`: falta el binding en el provider del módulo.
+- Todos los usuarios dicen "Usuario o contraseña incorrectos": falta `php artisan db:seed`.
