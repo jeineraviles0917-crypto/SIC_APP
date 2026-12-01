@@ -18,6 +18,7 @@
     @if ($rolActual === 'Administrador')
         <p><a href="{{ route('roles.index') }}">Ver roles</a></p>
         <p><a href="{{ route('usuarios.index') }}">Gestionar usuarios</a></p>
+        <p><a href="{{ route('tipos.index') }}">Configurar tipos de solicitudes</a></p>
     @endif
 
     @if (in_array($rolActual, ['Administrador', 'Talento Humano'], true))

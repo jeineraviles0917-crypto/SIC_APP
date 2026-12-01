@@ -2,10 +2,11 @@
 
 use App\Http\Controllers\CargoController;
 use App\Http\Controllers\RolController;
+use App\Http\Controllers\TipoSolicitudController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Route;
 
-// Solo Administrador: roles (HU-28), usuarios (HU-08, HU-09), tipos de solicitud (HU-22)
+// Solo Administrador: roles (HU-28) y usuarios (HU-08, HU-09)
 Route::middleware(['auth', 'rol:Administrador'])->group(function () {
     Route::get('/roles', [RolController::class, 'index'])->name('roles.index');
     Route::get('/roles/crear', [RolController::class, 'crear'])->name('roles.crear');
@@ -24,11 +25,9 @@ Route::middleware(['auth', 'rol:Administrador'])->group(function () {
         ->whereNumber('id')->name('usuarios.estado');
     Route::patch('/usuarios/{id}/rol', [UsuarioController::class, 'asignarRol'])
         ->whereNumber('id')->name('usuarios.rol');
-
-    // Tipos de solicitud (Paso 17): agrega aquí sus 6 rutas cuando lo apliques
 });
 
-// Administrador y Talento Humano: cargos (HU-29)
+// Administrador y Talento Humano: cargos (HU-29) y tipos de solicitud (HU-22)
 Route::middleware(['auth', 'rol:Administrador,Talento Humano'])->group(function () {
     Route::get('/cargos', [CargoController::class, 'index'])->name('cargos.index');
     Route::get('/cargos/crear', [CargoController::class, 'crear'])->name('cargos.crear');
@@ -39,4 +38,14 @@ Route::middleware(['auth', 'rol:Administrador,Talento Humano'])->group(function 
         ->whereNumber('id')->name('cargos.actualizar');
     Route::patch('/cargos/{id}/estado', [CargoController::class, 'cambiarEstado'])
         ->whereNumber('id')->name('cargos.estado');
+
+    Route::get('/tipos-solicitud', [TipoSolicitudController::class, 'index'])->name('tipos.index');
+    Route::get('/tipos-solicitud/crear', [TipoSolicitudController::class, 'crear'])->name('tipos.crear');
+    Route::post('/tipos-solicitud', [TipoSolicitudController::class, 'guardar'])->name('tipos.guardar');
+    Route::get('/tipos-solicitud/{id}/editar', [TipoSolicitudController::class, 'editar'])
+        ->whereNumber('id')->name('tipos.editar');
+    Route::put('/tipos-solicitud/{id}', [TipoSolicitudController::class, 'actualizar'])
+        ->whereNumber('id')->name('tipos.actualizar');
+    Route::patch('/tipos-solicitud/{id}/estado', [TipoSolicitudController::class, 'cambiarEstado'])
+        ->whereNumber('id')->name('tipos.estado');
 });
