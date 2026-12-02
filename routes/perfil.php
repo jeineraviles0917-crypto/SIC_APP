@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\PerfilController;
 use Illuminate\Support\Facades\Route;
 
-// Módulo de solicitudes (HU-10 a HU-17, HU-31 a HU-35): las rutas se agregan aquí.
+// Perfil del usuario autenticado (HU-06 consultar, HU-07 actualizar)
+Route::middleware('auth')->group(function () {
+    Route::get('/perfil', [PerfilController::class, 'mostrar'])->name('perfil.mostrar');
+    Route::get('/perfil/editar', [PerfilController::class, 'editar'])->name('perfil.editar');
+    Route::put('/perfil', [PerfilController::class, 'actualizar'])->name('perfil.actualizar');
+});

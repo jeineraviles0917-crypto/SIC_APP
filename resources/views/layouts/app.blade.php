@@ -13,6 +13,7 @@
     $rol = $u->rol?->nombre_rol;
     $esAdmin = $rol === 'Administrador';
     $esTH = $rol === 'Talento Humano';
+    $tieneEmpleado = (bool) $u->empleado;
     $inicial = strtoupper(mb_substr($u->nombre_usuario, 0, 1));
 @endphp
 <div class="app">
@@ -21,6 +22,11 @@
 
         <h6>Principal</h6>
         <a class="nav {{ request()->routeIs('dashboard') ? 'activo' : '' }}" href="{{ route('dashboard') }}">Inicio</a>
+
+                @if ($tieneEmpleado)
+            <h6>Mi espacio</h6>
+            <a class="nav {{ request()->routeIs('perfil.*') ? 'activo' : '' }}" href="{{ route('perfil.mostrar') }}">Mi perfil y cargo</a>
+        @endif
 
         @if ($esAdmin || $esTH)
             <h6>Administración</h6>
