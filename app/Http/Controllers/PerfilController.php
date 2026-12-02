@@ -15,15 +15,15 @@ class PerfilController extends Controller
     ) {
     }
 
-    public function mostrar(): View
-    {
-        return view('perfil.mostrar', $this->perfil());
-    }
+    public function mostrar(Request $request): View
+{
+    return view('perfil.mostrar', $this->perfil($request));
+}
 
-    public function editar(): View
-    {
-        return view('perfil.editar', $this->perfil());
-    }
+public function editar(Request $request): View
+{
+    return view('perfil.editar', $this->perfil($request));
+}
 
     public function actualizar(Request $request): RedirectResponse
     {
@@ -43,12 +43,12 @@ class PerfilController extends Controller
         return redirect()->route('perfil.mostrar')->with('exito', 'Tus datos se actualizaron correctamente.');
     }
 
-    private function perfil(): array
-    {
-        try {
-            return $this->service->consultarPerfil(auth()->user());
-        } catch (DomainException) {
-            abort(404);
-        }
+    private function perfil(Request $request): array
+{
+    try {
+        return $this->service->consultarPerfil($request->user());
+    } catch (DomainException) {
+        abort(404);
     }
+  }
 }
