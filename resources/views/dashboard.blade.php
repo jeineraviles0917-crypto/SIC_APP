@@ -21,6 +21,8 @@
 <div class="acciones">
     @if ($tieneEmpleado)
         <a class="accion" href="{{ route('perfil.mostrar') }}"><strong>Mi perfil y cargo</strong><span>Revisa tus datos y actualiza tu contacto.</span></a>
+        <a class="accion" href="{{ route('solicitudes.crear') }}"><strong>Nueva solicitud</strong><span>Radica un permiso, vacaciones, certificado u otro trámite.</span></a>
+        <a class="accion" href="{{ route('solicitudes.index') }}"><strong>Mis solicitudes</strong><span>Consulta el estado y descarga tus soportes.</span></a>
     @endif
     @if ($esAdmin || $esTH)
         <a class="accion" href="{{ route('cargos.index') }}"><strong>Cargos</strong><span>Crea y administra los cargos de la empresa.</span></a>

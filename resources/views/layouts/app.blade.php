@@ -23,9 +23,11 @@
         <h6>Principal</h6>
         <a class="nav {{ request()->routeIs('dashboard') ? 'activo' : '' }}" href="{{ route('dashboard') }}">Inicio</a>
 
-                @if ($tieneEmpleado)
+        @if ($tieneEmpleado)
             <h6>Mi espacio</h6>
             <a class="nav {{ request()->routeIs('perfil.*') ? 'activo' : '' }}" href="{{ route('perfil.mostrar') }}">Mi perfil y cargo</a>
+            <a class="nav {{ request()->routeIs('solicitudes.crear') ? 'activo' : '' }}" href="{{ route('solicitudes.crear') }}">Nueva solicitud</a>
+            <a class="nav {{ request()->routeIs('solicitudes.index', 'solicitudes.show') ? 'activo' : '' }}" href="{{ route('solicitudes.index') }}">Mis solicitudes</a>
         @endif
 
         @if ($esAdmin || $esTH)
