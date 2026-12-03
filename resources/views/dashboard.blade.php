@@ -6,6 +6,7 @@
     $rol = auth()->user()->rol?->nombre_rol;
     $esAdmin = $rol === 'Administrador';
     $esTH = $rol === 'Talento Humano';
+    $esJefe = $rol === 'Jefe Inmediato';
     $tieneEmpleado = (bool) auth()->user()->empleado;
 @endphp
 
@@ -24,6 +25,15 @@
         <a class="accion" href="{{ route('solicitudes.crear') }}"><strong>Nueva solicitud</strong><span>Radica un permiso, vacaciones, certificado u otro trámite.</span></a>
         <a class="accion" href="{{ route('solicitudes.index') }}"><strong>Mis solicitudes</strong><span>Consulta el estado y descarga tus soportes.</span></a>
     @endif
+
+    @if ($esJefe || $esTH)
+        <a class="accion" href="{{ route('autorizaciones.index') }}"><strong>Autorizaciones pendientes</strong><span>Aprueba o rechaza las solicitudes asignadas a ti.</span></a>
+    @endif
+
+    @if ($esTH)
+        <a class="accion" href="{{ route('gestion.index') }}"><strong>Todas las solicitudes</strong><span>Consulta y responde los trámites del personal.</span></a>
+    @endif
+
     @if ($esAdmin || $esTH)
         <a class="accion" href="{{ route('cargos.index') }}"><strong>Cargos</strong><span>Crea y administra los cargos de la empresa.</span></a>
         <a class="accion" href="{{ route('tipos.index') }}"><strong>Tipos de solicitud</strong><span>Configura los trámites disponibles.</span></a>

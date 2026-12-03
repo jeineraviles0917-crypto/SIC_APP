@@ -13,6 +13,7 @@
     $rol = $u->rol?->nombre_rol;
     $esAdmin = $rol === 'Administrador';
     $esTH = $rol === 'Talento Humano';
+    $esJefe = $rol === 'Jefe Inmediato';
     $tieneEmpleado = (bool) $u->empleado;
     $inicial = strtoupper(mb_substr($u->nombre_usuario, 0, 1));
 @endphp
@@ -28,6 +29,15 @@
             <a class="nav {{ request()->routeIs('perfil.*') ? 'activo' : '' }}" href="{{ route('perfil.mostrar') }}">Mi perfil y cargo</a>
             <a class="nav {{ request()->routeIs('solicitudes.crear') ? 'activo' : '' }}" href="{{ route('solicitudes.crear') }}">Nueva solicitud</a>
             <a class="nav {{ request()->routeIs('solicitudes.index', 'solicitudes.show') ? 'activo' : '' }}" href="{{ route('solicitudes.index') }}">Mis solicitudes</a>
+        @endif
+
+        @if ($esJefe || $esTH)
+            <h6>Gestión</h6>
+            <a class="nav {{ request()->routeIs('autorizaciones.*') ? 'activo' : '' }}" href="{{ route('autorizaciones.index') }}">Autorizaciones pendientes</a>
+        @endif
+
+        @if ($esTH)
+            <a class="nav {{ request()->routeIs('gestion.*') ? 'activo' : '' }}" href="{{ route('gestion.index') }}">Todas las solicitudes</a>
         @endif
 
         @if ($esAdmin || $esTH)
