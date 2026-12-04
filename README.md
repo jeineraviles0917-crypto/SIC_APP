@@ -140,3 +140,27 @@ conflictos al unir ramas:
 - Error 500: leer `storage/logs/laravel.log` y ejecutar `php artisan optimize:clear`.
 - `Target [...] is not instantiable`: falta el binding en el provider del módulo.
 - Todos los usuarios dicen "Usuario o contraseña incorrectos": falta `php artisan db:seed`.
+
+## Módulos implementados
+
+- **Acceso:** login con bloqueo al tercer intento fallido y control por rol.
+- **Perfil:** consultar cargo, jefe y datos; actualizar correo personal y celular.
+- **Solicitudes:** radicar con soportes (PDF, JPG, PNG, DOC, DOCX; máximo 5 archivos de 2 MB), seguimiento y descarga.
+- **Autorizaciones:** el jefe inmediato aprueba o rechaza (el rechazo exige motivo).
+- **Gestión (Talento Humano):** ver todas las solicitudes y responderlas.
+- **Administración:** usuarios y roles (Administrador); cargos y tipos de solicitud (Administrador y Talento Humano).
+
+## Usuarios de prueba
+
+Contraseña de desarrollo `Sic2026*` (solo para desarrollo, nunca en producción).
+
+| Usuario | Rol |
+| --- | --- |
+| cramirez | Administrador |
+| mgomez | Talento Humano |
+| jperez, lmartinez | Jefe Inmediato |
+| sdiaz, vtorres | Colaborador |
+
+## Archivos adjuntos
+
+Se guardan en `storage/app/private/solicitudes/<id>/`; la base solo guarda la ruta. Con el servidor de PHP (`php -S`), cada envío no puede superar 8 MB.
