@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\AnexoSolicitud;
 use App\Models\Solicitud;
+use App\Models\TipoSolicitud;
 use App\Models\Usuario;
 use App\Repositories\Contracts\AutorizacionRepositoryInterface;
 use App\Repositories\Contracts\EmpleadoJefeRepositoryInterface;
@@ -15,6 +16,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
+
 
 class SolicitudService
 {
@@ -76,17 +78,19 @@ class SolicitudService
             );
         }
 
-        $relacion = $this->jefes->findJefeVigente($idEmpleado);
+                       if ($this->requiereJefe($tipo)) {
+            $relacion = $this->jefes->findJefeVigente($idEmpleado);
 
-        if ($relacion && $relacion->jefe) {
-            $this->autorizaciones->crear(
-                $idSolicitud,
-                (int) $relacion->id_jefe,
-                (int) $relacion->jefe->id_usuario,
-                1,
-                1,
-                3
-            );
+            if ($relacion && $relacion->jefe) {
+                $this->autorizaciones->crear(
+                    $idSolicitud,
+                    (int) $relacion->id_jefe,
+                    (int) $relacion->jefe->id_usuario,
+                    1,
+                    1,
+                    3
+                );
+            }
         }
 
         return $this->solicitudes->findById($idSolicitud);
@@ -147,11 +151,25 @@ class SolicitudService
             return [];
         }
 
+        // Si aún espera la decisión del autorizador, Talento Humano no puede responder todavía
+        if ($solicitud->estado_solicitud === 'En autorizacion') {
+            return [];
+        }
+
         if (in_array($solicitud->estado_solicitud, ['Aprobada', 'Rechazada'], true)) {
             return [$solicitud->estado_solicitud];
         }
 
         return ['Aprobada', 'Rechazada', 'Cerrada'];
+    }
+
+    /**
+     * El trámite del tipo de solicitud indica quién autoriza: si menciona al jefe,
+     * la solicitud pasa primero por el jefe inmediato; si no, la atiende Talento Humano.
+     */
+    private function requiereJefe(TipoSolicitud $tipo): bool
+    {
+        return str_contains(mb_strtolower((string) $tipo->descripcion_tramite), 'jefe');
     }
 
     public function responder(Usuario $usuario, int $idSolicitud, array $data): void

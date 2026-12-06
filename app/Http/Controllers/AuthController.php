@@ -24,19 +24,23 @@ class AuthController extends Controller
     public function iniciarSesion(Request $request): RedirectResponse
     {
         $datos = $request->validate([
-            'nombre_usuario' => ['required', 'string'],
+            'correo_electronico' => ['required', 'email'],
             'contrasena' => ['required', 'string'],
+        ], [
+            'correo_electronico.required' => 'Escribe tu correo corporativo.',
+            'correo_electronico.email' => 'Escribe un correo válido, por ejemplo nombre.apellido@arista.com.',
+            'contrasena.required' => 'Escribe tu contraseña.',
         ]);
 
         try {
             $usuario = $this->service->iniciarSesion(
-                $datos['nombre_usuario'],
+                $datos['correo_electronico'],
                 $datos['contrasena']
             );
         } catch (DomainException $e) {
             return back()
                 ->withErrors(['login' => $e->getMessage()])
-                ->onlyInput('nombre_usuario');
+                ->onlyInput('correo_electronico');
         }
 
         Auth::login($usuario);

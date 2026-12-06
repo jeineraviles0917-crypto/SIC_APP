@@ -24,12 +24,12 @@ class UsuarioService
         return $this->usuarios->findAll();
     }
 
-    public function iniciarSesion(string $nombreUsuario, string $contrasena): Usuario
+    public function iniciarSesion(string $correo, string $contrasena): Usuario
     {
-        $usuario = $this->usuarios->findByNombreUsuario($nombreUsuario);
+        $usuario = $this->usuarios->findByCorreoElectronico(trim($correo));
 
         if (! $usuario) {
-            throw new DomainException('Usuario o contraseña incorrectos.');
+            throw new DomainException('Correo o contraseña incorrectos.');
         }
 
         if ($usuario->estado_cuenta === 'Bloqueado') {
@@ -54,7 +54,7 @@ class UsuarioService
             $restantes = self::MAX_INTENTOS - $usuario->intentos_fallidos;
 
             throw new DomainException(
-                "Usuario o contraseña incorrectos. Intentos restantes: {$restantes}."
+                "Correo o contraseña incorrectos. Intentos restantes: {$restantes}."
             );
         }
 

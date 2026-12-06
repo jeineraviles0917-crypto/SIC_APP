@@ -5,6 +5,7 @@ use App\Http\Controllers\AutorizacionController;
 use App\Http\Controllers\GestionSolicitudController;
 use App\Http\Controllers\SolicitudController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CertificadoController;
 
 // Cualquier usuario con registro de empleado: radicar y seguir sus solicitudes (HU-10 a HU-13, HU-31)
 Route::middleware('auth')->group(function () {
@@ -15,6 +16,8 @@ Route::middleware('auth')->group(function () {
         ->whereNumber('id')->name('solicitudes.show');
     Route::get('/anexos/{id}/descargar', [AnexoController::class, 'descargar'])
         ->whereNumber('id')->name('anexos.descargar');
+    Route::get('/certificados/{id}', [CertificadoController::class, 'laboral'])
+        ->whereNumber('id')->name('certificados.laboral');
 });
 
 // Jefe inmediato y Talento Humano: autorizar solicitudes asignadas (HU-32 a HU-35)

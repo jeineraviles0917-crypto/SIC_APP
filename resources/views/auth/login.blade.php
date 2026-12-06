@@ -20,9 +20,9 @@
 
         <form method="POST" action="{{ route('login.enviar') }}">
             @csrf
-            <label for="nombre_usuario">Usuario</label>
-            <input type="text" id="nombre_usuario" name="nombre_usuario" value="{{ old('nombre_usuario') }}" required autofocus>
-
+            <label for="correo_electronico">Correo corporativo</label>
+            <input type="email" id="correo_electronico" name="correo_electronico" value="{{ old('correo_electronico') }}" placeholder="nombre.apellido@arista.com" required autofocus>
+            
             <label for="contrasena">Contraseña</label>
             <input type="password" id="contrasena" name="contrasena" required>
 

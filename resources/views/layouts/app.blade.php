@@ -15,7 +15,8 @@
     $esTH = $rol === 'Talento Humano';
     $esJefe = $rol === 'Jefe Inmediato';
     $tieneEmpleado = (bool) $u->empleado;
-    $inicial = strtoupper(mb_substr($u->nombre_usuario, 0, 1));
+    $nombreMostrar = $u->empleado?->nombre_completo ?? $u->nombre_usuario;
+    $inicial = strtoupper(mb_substr($nombreMostrar, 0, 1));
 @endphp
 <div class="app">
     <aside class="side">
@@ -57,7 +58,7 @@
         <header class="top">
             <div class="sistema">Sistema de Información y Comunicación <small>Arista Colombia</small></div>
             <div class="usuario">
-                <div class="quien">{{ $u->nombre_usuario }}<br><small><span class="badge rol-badge">{{ $rol }}</span></small></div>
+            <div class="quien"><strong>{{ $nombreMostrar }}</strong><br><small><span class="badge rol-badge">{{ $rol }}</span></small></div>
                 <div class="avatar">{{ $inicial }}</div>
                 <form method="POST" action="{{ route('logout') }}" class="inline">
                     @csrf

@@ -25,6 +25,13 @@ class UsuarioRepository implements UsuarioRepositoryInterface
             ->first();
     }
 
+        public function findByCorreoElectronico(string $correo): ?Usuario
+    {
+        return Usuario::with('rol')
+            ->where('correo_electronico', $correo)
+            ->first();
+    }
+
     public function save(array $data, ?int $id = null): Usuario
     {
         if ($id === null) {

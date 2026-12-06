@@ -81,6 +81,20 @@
     </div>
 @endif
 
+@php
+    $esCertificado = str_contains(mb_strtolower((string) $solicitud->tipo?->nombre_tipo_solicitud), 'certificado laboral');
+    $rolVista = auth()->user()->rol?->nombre_rol;
+    $esDueno = (int) $solicitud->id_empleado === (int) auth()->user()->empleado?->id_empleado;
+    $certificadoListo = $solicitud->respuesta && in_array($solicitud->estado_solicitud, ['Aprobada', 'Cerrada'], true);
+@endphp
+@if ($esCertificado && ($rolVista === 'Talento Humano' || ($esDueno && $certificadoListo)))
+    <div class="panel">
+        <h2 style="margin-top:0">Certificado laboral</h2>
+        <p>{{ $certificadoListo ? 'El certificado ya fue expedido por Talento Humano.' : 'Vista previa del certificado (la solicitud aún no tiene respuesta).' }}</p>
+        <a class="btn btn-verde" href="{{ route('certificados.laboral', $solicitud->id_solicitud) }}" target="_blank">Ver y descargar certificado</a>
+    </div>
+@endif
+
 @if ($autorizacion)
     <div class="panel form-estrecho">
         <h2 style="margin-top:0">Tu decisión</h2>
@@ -115,5 +129,8 @@
             <button type="submit" class="btn-verde">Registrar respuesta</button>
         </form>
     </div>
+@endif
+@if (auth()->user()->rol?->nombre_rol === 'Talento Humano' && ! $solicitud->respuesta && $solicitud->estado_solicitud === 'En autorizacion')
+    <div class="caja">Esta solicitud está en autorización. Podrás responderla cuando el autorizador registre su decisión.</div>
 @endif
 @endsection

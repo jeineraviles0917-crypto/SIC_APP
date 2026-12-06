@@ -25,7 +25,7 @@
 <div class="panel">
     <h2 style="margin-top:0">Datos de contacto y cuenta</h2>
     <dl class="detalle">
-        <div><dt>Usuario</dt><dd>{{ $empleado->usuario?->nombre_usuario }}</dd></div>
+        
         <div><dt>Correo corporativo</dt><dd>{{ $empleado->usuario?->correo_electronico }}</dd></div>
         <div><dt>Correo personal</dt><dd>{{ $empleado->correo_personal }}</dd></div>
         <div><dt>Celular</dt><dd>{{ $empleado->numero_celular }}</dd></div>

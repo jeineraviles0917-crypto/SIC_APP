@@ -13,6 +13,8 @@ interface UsuarioRepositoryInterface
 
     public function findByNombreUsuario(string $nombreUsuario): ?Usuario;
 
+    public function findByCorreoElectronico(string $correo): ?Usuario;
+
     public function save(array $data, ?int $id = null): Usuario;
 
     public function delete(int $id): bool;
