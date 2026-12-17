@@ -47,4 +47,9 @@ class Autorizacion extends Model
     {
         return $this->decision === null || $this->decision === 'Pendiente';
     }
+
+    public function usuarioResponsable(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario_responsable', 'id_usuario');
+    }
 }

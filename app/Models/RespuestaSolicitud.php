@@ -28,4 +28,9 @@ class RespuestaSolicitud extends Model
     {
         return $this->belongsTo(Usuario::class, 'id_usuario_responsable', 'id_usuario');
     }
+
+    public function solicitud(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Solicitud::class, 'id_solicitud', 'id_solicitud');
+    }
 }

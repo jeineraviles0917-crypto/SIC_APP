@@ -1,5 +1,11 @@
 <?php
 
+use App\Http\Controllers\NovedadController;
 use Illuminate\Support\Facades\Route;
 
-// Módulo de solicitudes (HU-10 a HU-17, HU-31 a HU-35): las rutas se agregan aquí.
+// Talento Humano y Administrador: Novedades (HU-18, HU-19), Reportes e Indicadores (HU-20) y Trazabilidad (HU-21)
+Route::middleware(['auth', 'rol:Administrador,Talento Humano'])->group(function () {
+    Route::get('/novedades', [NovedadController::class, 'index'])->name('novedades.index');
+    Route::get('/reportes', [NovedadController::class, 'reportes'])->name('reportes.index');
+    Route::get('/trazabilidad', [NovedadController::class, 'trazabilidad'])->name('trazabilidad.index');
+});

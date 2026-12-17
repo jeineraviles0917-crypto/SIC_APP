@@ -16,5 +16,20 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Las reglas de la base de datos (triggers y claves únicas) se muestran como mensaje en el formulario
+        $exceptions->render(function (\Illuminate\Database\QueryException $e, \Illuminate\Http\Request $request) {
+            $estado = $e->errorInfo[0] ?? null;
+            $codigo = $e->errorInfo[1] ?? null;
+
+            if ($request->isMethod('GET') || ($estado !== '45000' && $codigo !== 1062)) {
+                return null;
+            }
+
+            $mensaje = $codigo === 1062
+                ? 'Ya existe un registro con esos datos.'
+                : $e->errorInfo[2];
+
+            return back()->withInput()->withErrors(['bd' => $mensaje]);
+        });
         //
     })->create();

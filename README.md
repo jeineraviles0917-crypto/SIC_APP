@@ -152,15 +152,22 @@ conflictos al unir ramas:
 
 ## Usuarios de prueba
 
-Contraseña de desarrollo `Sic2026*` (solo para desarrollo, nunca en producción).
+Se ingresa con el **correo corporativo**. Contraseña de desarrollo `Sic2026*` (solo para desarrollo, nunca en producción).
 
-| Usuario | Rol |
+| Correo corporativo | Rol |
 | --- | --- |
-| cramirez | Administrador |
-| mgomez | Talento Humano |
-| jperez, lmartinez | Jefe Inmediato |
-| sdiaz, vtorres | Colaborador |
+| carlos.ramirez@arista.com | Administrador |
+| maria.gomez@arista.com | Talento Humano |
+| juan.perez@arista.com, laura.martinez@arista.com | Jefe Inmediato |
+| sofia.diaz@arista.com, valentina.torres@arista.com | Colaborador |
 
-## Archivos adjuntos
+## Base de datos
 
-Se guardan en `storage/app/private/solicitudes/<id>/`; la base solo guarda la ruta. Con el servidor de PHP (`php -S`), cada envío no puede superar 8 MB.
+Ejecutar en orden: `000_bd_sic_base.sql`, `001_rol_colaborador.sql`, `002_t_notificaciones.sql` y `003_salario_empleado.sql`.
+Utilidad de desarrollo: `database/sql/utilidades/reiniciar_solicitudes.sql` deja el módulo de solicitudes en cero (no usar en producción).
+
+## Reglas del flujo
+
+- Cada tipo de solicitud pasa primero por el jefe inmediato solo si su trámite menciona al jefe; si no, la atiende Talento Humano.
+- Talento Humano responde cuando el autorizador ya decidió.
+- Certificado laboral: Talento Humano responde la solicitud y el colaborador abre el certificado desde el detalle y lo guarda como PDF desde el navegador (Imprimir / Guardar como PDF).

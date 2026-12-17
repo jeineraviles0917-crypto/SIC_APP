@@ -20,6 +20,11 @@ class EmpleadoJefe extends Model
         'estado_relacion',
     ];
 
+    protected function casts(): array
+    {
+        return ['fecha_inicio' => 'datetime', 'fecha_fin' => 'datetime'];
+    }
+
     public function jefe(): BelongsTo
     {
         return $this->belongsTo(Empleado::class, 'id_jefe', 'id_empleado');
@@ -28,5 +33,10 @@ class EmpleadoJefe extends Model
     public function scopeVigente(Builder $query): Builder
     {
         return $query->where('estado_relacion', 'Vigente');
+    }
+
+    public function empleado(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        return $this->belongsTo(Empleado::class, 'id_empleado', 'id_empleado');
     }
 }
